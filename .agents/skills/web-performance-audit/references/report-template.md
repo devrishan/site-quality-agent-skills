@@ -10,13 +10,13 @@
 
 ## Measurements
 
-| Route/template | Data type | LCP | INP | CLS | Source and conditions |
-| --- | --- | ---: | ---: | ---: | --- |
-|  |  |  |  |  |  |
+| Route/template | Form factor | Data type | LCP | INP | CLS | Source and conditions |
+| --- | --- | --- | ---: | ---: | ---: | --- |
+|  |  |  |  |  |  |  |
 
 ## Findings
 
-### [High / Medium / Low] Short issue title — measured / likely / unverified
+### [S0 / S1 / S2 / S3] Short issue title — measured / likely / unverified
 
 - **Route and state:**
 - **Evidence:**

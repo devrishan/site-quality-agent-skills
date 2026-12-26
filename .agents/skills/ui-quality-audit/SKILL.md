@@ -1,6 +1,6 @@
 ---
 name: ui-quality-audit
-description: Audits or improves a website's visual interface across routes, mobile/tablet/desktop viewports, themes, and interaction states. Use for layout, responsive, visual consistency, or interaction issues; use accessibility-audit for a dedicated WCAG review and technical-seo-audit for search crawling or indexing.
+description: Audits or improves a website's visual interface across routes, viewports, themes, and interaction states. Use for layout and visual consistency; use accessibility-audit for WCAG, web-performance-audit for Core Web Vitals, and technical-seo-audit for crawling or indexing. Not for backend-only debugging or content strategy.
 license: MIT
 ---
 
@@ -17,6 +17,7 @@ Produce a grounded, useful review of the website in the current workspace. Base 
 - Keep changes inside the requested scope. Do not publish, deploy, change production settings, submit forms, or transmit private data unless the user explicitly requests that exact action.
 - Ask only for missing information that blocks the work. If browser access or a theme switch is unavailable, say so and continue with checks that can be completed.
 - Use the project's own checks where available. For a dedicated WCAG review, route to the accessibility-audit skill. Never claim a check passed unless it was run and observed.
+- If a named sibling skill is not installed, stay within this skill's UI scope and state that the dedicated accessibility, performance, or SEO review was not performed.
 
 ## Procedure
 
@@ -30,7 +31,7 @@ Trace the shared shell, navigation, page templates, cards, forms, dialogs, image
 
 ### 3. Observe the rendered UI
 
-Use a browser or screenshot tool when available. Check the representative viewport and theme matrix in references/audit-matrix.md. For each view:
+Use a browser or screenshot tool when available. Check the representative viewport and theme matrix in the [audit matrix](references/audit-matrix.md). For each view:
 
 - Scroll from the top through the footer and inspect important interactive states.
 - Check for horizontal overflow, content collisions, clipped text, awkward wrapping, inconsistent card heights, and floating controls covering content.
@@ -51,7 +52,14 @@ For every issue, state:
 4. Likely implementation cause, linked to the relevant component or stylesheet when known.
 5. Confidence and evidence.
 
-Separate confirmed problems from suspicions. Remove duplicate reports that share one root cause. Use references/report-template.md.
+Separate confirmed problems from suspicions. Remove duplicate reports that share one root cause. Use the [UI audit report template](references/report-template.md).
+
+Use this priority scale consistently:
+
+- **S0 blocker:** A widespread failure makes the site or a critical flow unusable.
+- **S1 high:** A key task is blocked for affected users or routes.
+- **S2 medium:** A meaningful issue remains, but users have a workable alternative.
+- **S3 polish:** A limited friction or visual refinement that does not materially block a task.
 
 ### 5. Fix with the smallest coherent change
 

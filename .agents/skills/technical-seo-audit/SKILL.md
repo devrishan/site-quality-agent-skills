@@ -1,6 +1,6 @@
 ---
 name: technical-seo-audit
-description: Audits or improves technical search visibility using source code and observed page evidence. Use for crawling, indexing, canonical URLs, metadata, sitemaps, structured data, rendering, and redirects. Use web-performance-audit for a dedicated Core Web Vitals review; do not use for backlink outreach, keyword strategy, or analytics credential setup.
+description: Audits technical search visibility using source and rendered evidence. Use for crawling, indexing, canonicals, metadata, sitemaps, structured data, rendering, and redirects; use ui-quality-audit for interface polish, accessibility-audit for WCAG, and web-performance-audit for Core Web Vitals. Not for backlink outreach, keyword strategy, or analytics credentials.
 license: MIT
 ---
 
@@ -19,6 +19,7 @@ Create an evidence-backed technical SEO audit for the requested website or codeb
 - Do not change production robots.txt, redirects, canonicals, sitemaps, structured data, DNS, or search-console settings unless the user explicitly requests that change.
 - Do not submit bulk indexing or IndexNow requests as part of an audit. Treat submission as a separate action that needs a clear user request.
 - Preserve user changes and avoid destructive edits.
+- If a named sibling skill is not installed, stay within this skill's technical SEO scope and state that the dedicated UI, accessibility, or performance review was not performed.
 
 ## Workflow
 
@@ -28,7 +29,7 @@ Record whether the target is a local project, staging site, or production URL. I
 
 ### 2. Gather evidence
 
-Use the checks in references/technical-checklist.md. Prefer direct evidence from the original response, rendered page, repository, sitemap, or already-connected reporting tool. For every finding, record the URL or file, environment, check method, and time-sensitive source where applicable.
+Use the [technical SEO evidence checklist](references/technical-checklist.md). Prefer direct evidence from the original response, rendered page, repository, sitemap, or already-connected reporting tool. For every finding, record the URL or file, environment, check method, and time-sensitive source where applicable.
 
 When assessing current search behavior or feature eligibility, consult current primary documentation and include the relevant source link. Do not rely on old character-count rules or claim that one fixed title or description length guarantees a ranking outcome.
 
@@ -45,7 +46,7 @@ Do not elevate a possible concern to a confirmed defect without evidence. A robo
 
 ### 4. Report before editing
 
-Use references/report-template.md. State scope, sample size, environment, method, evidence, confidence, impact, and the smallest safe next step. Distinguish measurements from recommendations and note when a check needs credentials or a browser tool the environment does not have.
+Use the [technical SEO report template](references/report-template.md). State scope, sample size, environment, method, evidence, confidence, impact, and the smallest safe next step. Distinguish measurements from recommendations and note when a check needs credentials or a browser tool the environment does not have.
 
 ### 5. Make requested fixes
 

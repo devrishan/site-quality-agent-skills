@@ -10,7 +10,7 @@
 
 ## Findings
 
-### [High / Medium / Low] Short issue title — confirmed / needs verification
+### [S0 / S1 / S2 / S3] Short issue title — confirmed / needs verification
 
 - **Route and element/state:**
 - **Observed behavior and evidence:**
@@ -26,6 +26,17 @@
 - Visual presentation and reflow:
 - Automated checks (tool/version/results):
 - Manual or assistive-technology checks:
+
+## Changes made (when fixes were requested)
+
+- Files and behavior changed:
+- Reason for the chosen fix:
+
+## Post-fix verification
+
+- Affected routes, states, and viewports rechecked:
+- Keyboard/focus and automated checks rerun:
+- Remaining unverified behavior:
 
 ## Limits and next checks
 
