@@ -12,7 +12,7 @@ Use only relevant checks for the target. Record the environment and exact URLs.
 | Metadata and sharing | Unique page title, useful description, H1, Open Graph/Twitter tags where used | Applying fixed character counts as ranking requirements |
 | Rendering | Primary content, title, description, canonical, links, and structured data in response and rendered view | Claiming JavaScript is a defect when the rendered page works and search rendering evidence is absent |
 | Structured data | JSON syntax, schema type/property correctness, visible content match, current search feature eligibility | Promising rich results from syntactically valid JSON-LD |
-| Mobile and performance | Viewport, layout usability, current Core Web Vitals field data, lab diagnostics with source and date | Mixing field and lab data or declaring a ranking penalty from one lab score |
+| Mobile and performance | Mobile rendering and usability; link to field or lab data only when relevant to a search issue | Mixing field and lab data or declaring a ranking penalty from one lab score |
 | International variants | Only when applicable: hreflang reciprocity, language/region targets, canonical compatibility | Recommending hreflang for a single-language site |
 
 ## Primary references
@@ -20,6 +20,9 @@ Use only relevant checks for the target. Record the environment and exact URLs.
 Use the latest applicable documentation for claims that can change:
 
 - Google Search Central: https://developers.google.com/search/docs
+- Google Search essentials: https://developers.google.com/search/docs/essentials
+- Google canonicalization guidance: https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls
+- Google robots and indexing controls: https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag
 - Search Console URL Inspection: https://support.google.com/webmasters/answer/9012289
 - Schema.org: https://schema.org/
 - web.dev Core Web Vitals: https://web.dev/articles/vitals

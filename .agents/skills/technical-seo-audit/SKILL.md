@@ -1,6 +1,6 @@
 ---
 name: technical-seo-audit
-description: Audit or improve a website's technical SEO using source code and observed page evidence. Use when asked to check crawling, indexing, canonical URLs, metadata, sitemaps, structured data, rendering, redirects, or Core Web Vitals. Do not use for backlink outreach, keyword strategy, or analytics credential setup.
+description: Audits or improves technical search visibility using source code and observed page evidence. Use for crawling, indexing, canonical URLs, metadata, sitemaps, structured data, rendering, and redirects. Use web-performance-audit for a dedicated Core Web Vitals review; do not use for backlink outreach, keyword strategy, or analytics credential setup.
 license: MIT
 ---
 

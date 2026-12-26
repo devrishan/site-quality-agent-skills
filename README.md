@@ -1,8 +1,8 @@
 # Site Quality Agent Skills
 
-**Evidence-led, modular skills for improving websites across AI coding agents.**
+**Evidence-led website quality skills for compatible coding agents.**
 
-Each skill uses the open Agent Skills format and can be installed separately into compatible clients.
+Each skill follows the open Agent Skills format and can be installed separately into compatible clients. The workflows are provider-neutral: they use only the browser, repository, and reporting tools already available in the agent's environment.
 
 [MIT License](LICENSE) · [Agent Skills specification](https://agentskills.io/specification) · [Contributing](CONTRIBUTING.md)
 
@@ -10,21 +10,25 @@ Each skill uses the open Agent Skills format and can be installed separately int
 
 | Skill | Best for |
 | --- | --- |
-| [UI Quality Audit](.agents/skills/ui-quality-audit/SKILL.md) | Responsive layout, theme, accessibility, and interaction issues. |
-| [Technical SEO Audit](.agents/skills/technical-seo-audit/SKILL.md) | Crawlability, indexability, canonicals, metadata, sitemaps, structured data, rendering, and measured performance. |
+| [UI Quality Audit](.agents/skills/ui-quality-audit/SKILL.md) | Responsive layout, visual consistency, theme, and interaction issues. |
+| [Accessibility Audit](.agents/skills/accessibility-audit/SKILL.md) | WCAG 2.2 checks, keyboard and assistive-technology behavior, and evidence-based accessibility findings. |
+| [Web Performance Audit](.agents/skills/web-performance-audit/SKILL.md) | Core Web Vitals, field-versus-lab evidence, and measured page performance. |
+| [Technical SEO Audit](.agents/skills/technical-seo-audit/SKILL.md) | Crawlability, indexability, canonicals, metadata, sitemaps, structured data, and rendering. |
 
-Both skills inspect first, show evidence, and make scoped fixes only when requested.
+All four skills inspect first, show evidence, and make scoped fixes only when requested.
 
 ## Install
 
 Install one skill into the current project with the skills CLI:
 
     npx skills add devrishan/site-quality-agent-skills --skill ui-quality-audit
+    npx skills add devrishan/site-quality-agent-skills --skill accessibility-audit
+    npx skills add devrishan/site-quality-agent-skills --skill web-performance-audit
     npx skills add devrishan/site-quality-agent-skills --skill technical-seo-audit
 
 The CLI supports many coding agents and can target available clients. Its supported tools and options change over time; check the current [skills CLI documentation](https://github.com/vercel-labs/skills). The open [Agent Skills specification](https://agentskills.io/specification) defines the shared skill folder and SKILL.md format, while each client controls where and how it discovers skills.
 
-For manual installation, copy a complete skill folder into the destination agent's supported skills directory. Antigravity and Codex use .agents/skills/<skill-name>; Claude Code uses .claude/skills/<skill-name>. Other clients may use another directory or may not support the format.
+For manual installation, copy a complete skill folder into the destination agent's supported skills directory. Antigravity and Codex discover project skills under .agents/skills/<skill-name>; Claude Code uses .claude/skills/<skill-name>. Other clients may use another directory or may not support the format. Follow the destination client's current documentation, including [Antigravity's skill guide](https://antigravity.google/docs/skills).
 
 ## Try a skill
 
@@ -36,6 +40,14 @@ For manual installation, copy a complete skill folder into the destination agent
 
     Audit the requested site and its key page templates. Check HTTP status, robots and indexability, canonicals, sitemap parity, rendered metadata, structured data, and performance evidence. Sample at most 100 URLs unless I give another limit. Do not ask me to paste credentials or change production settings.
 
+### Accessibility review
+
+    Audit these routes against WCAG 2.2 AA using the browser and tools available here. Combine automated checks with keyboard, focus, zoom/reflow, form, and content review. Report route-level evidence and clearly state what automation cannot establish. Do not claim conformance from an automated scan alone.
+
+### Performance review
+
+    Audit these page templates for performance. Separate real-user field data from repeatable lab measurements, name the source and date, and investigate the largest measured bottlenecks before recommending changes. Do not treat a single lab score as field performance or a ranking guarantee.
+
 ## What these skills need
 
 These are instruction bundles, not browser, search, analytics, or cloud connectors. They do not add credentials, API access, telemetry, or automation. An agent can only inspect a live site or interact with a product when its environment already provides the needed tools or the user supplies the relevant material. Reports must name those limits.
@@ -46,6 +58,12 @@ These are instruction bundles, not browser, search, analytics, or cloud connecto
     ├── ui-quality-audit/
     │   ├── SKILL.md
     │   └── references/
+    ├── accessibility-audit/
+    │   ├── SKILL.md
+    │   └── references/
+    ├── web-performance-audit/
+    │   ├── SKILL.md
+    │   └── references/
     └── technical-seo-audit/
         ├── SKILL.md
         └── references/
@@ -54,7 +72,7 @@ Each skill is independently installable. Add future skills as separate directori
 
 ## Related SEO project
 
-The existing [antigravity-seo](https://github.com/devrishan/antigravity-seo) repository is a separate Antigravity plugin with subagents and Python scripts. This repository does not copy its code or assume its runtime. The technical SEO skill here is a portable, instruction-only workflow that can grow after its own evidence and portability review.
+The existing [antigravity-seo](https://github.com/devrishan/antigravity-seo) repository is a separate Antigravity plugin with subagents and Python scripts. This repository does not copy its code or assume its runtime. The skills here are independently written, portable instruction workflows; none supplies browser automation, credentials, analytics data, or a cloud integration.
 
 ## Inspiration and attribution
 

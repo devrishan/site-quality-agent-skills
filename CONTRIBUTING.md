@@ -15,9 +15,11 @@ This repository uses the open Agent Skills format. Keep each skill usable on its
 
 - Use evidence from the actual project and distinguish observations from guesses.
 - Preserve user changes and avoid destructive operations.
-- Keep instructions concise, scoped, and compatible with multiple agents.
+- Keep instructions concise, scoped, compatible with multiple agents, and discoverable through a precise description.
+- Keep optional detail in references; avoid duplicating general manuals or relying on one cloud, browser, analytics provider, or AI product.
+- Separate automated findings from manual checks and field data from lab measurements. Do not make certification, indexation, or ranking promises.
 - Do not include secrets, private production data, or analytics collection.
-- Record validation honestly; do not claim checks that were not performed.
+- Cite current primary sources for standards or product behavior that can change. Record validation honestly; do not claim checks that were not performed.
 
 ## References
 

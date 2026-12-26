@@ -1,6 +1,6 @@
 ---
 name: ui-quality-audit
-description: Audit or improve a website's user interface across routes, mobile/tablet/desktop viewports, and light/dark themes. Use when asked to find, explain, prioritize, or fix visual, responsive, accessibility, or interaction issues. Do not use for technical SEO, content strategy, or backend-only debugging.
+description: Audits or improves a website's visual interface across routes, mobile/tablet/desktop viewports, themes, and interaction states. Use for layout, responsive, visual consistency, or interaction issues; use accessibility-audit for a dedicated WCAG review and technical-seo-audit for search crawling or indexing.
 license: MIT
 ---
 
@@ -16,7 +16,7 @@ Produce a grounded, useful review of the website in the current workspace. Base 
 - Reuse existing semantic tokens and shared components. Prefer fixing a shared cause over patching every page.
 - Keep changes inside the requested scope. Do not publish, deploy, change production settings, submit forms, or transmit private data unless the user explicitly requests that exact action.
 - Ask only for missing information that blocks the work. If browser access or a theme switch is unavailable, say so and continue with checks that can be completed.
-- Use the project's own test and accessibility tools where available. Never claim a check passed unless it was run and observed.
+- Use the project's own checks where available. For a dedicated WCAG review, route to the accessibility-audit skill. Never claim a check passed unless it was run and observed.
 
 ## Procedure
 
