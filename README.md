@@ -70,6 +70,10 @@ These are instruction bundles, not browser, search, analytics, or cloud connecto
 
 Each skill is independently installable. Add future skills as separate directories rather than making one oversized instruction file.
 
+## Validate changes
+
+Run `node scripts/validate-skills.mjs` before submitting a change. It checks each skill's `SKILL.md` frontmatter, confirms the skill name matches its folder, and verifies that local Markdown links resolve inside that skill. It uses only Node.js built-ins; external links and full YAML conformance are not checked. GitHub Actions runs the same check on pushes and pull requests.
+
 ## Related SEO project
 
 The existing [antigravity-seo](https://github.com/devrishan/antigravity-seo) repository is a separate Antigravity plugin with subagents and Python scripts. This repository does not copy its code or assume its runtime. The skills here are independently written, portable instruction workflows; none supplies browser automation, credentials, analytics data, or a cloud integration.

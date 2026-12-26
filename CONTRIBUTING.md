@@ -10,6 +10,7 @@ This repository uses the open Agent Skills format. Keep each skill usable on its
 4. State what the agent needs from its environment. Do not imply that instructions alone provide browser, cloud, or API access.
 5. Cite external sources and respect their licenses.
 6. Check the skill against the official Agent Skills specification and try installation with the skills CLI when practical.
+7. Run `node scripts/validate-skills.mjs` to check the manifest basics and local Markdown links. The same validation runs in GitHub Actions for pushes and pull requests.
 
 ## Quality bar
 
