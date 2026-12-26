@@ -15,7 +15,7 @@ Review and improve a site's interface using observed evidence across routes, mob
 
 ## Install with a skills-compatible AI tool
 
-The portable Agent Skills format is supported by a growing set of coding agents. Install this skill into the current project with the open skills CLI:
+The open Agent Skills specification is implemented by a growing set of coding agents; discovery paths and available tools vary by client. Install this skill into the current project with the open skills CLI:
 
     npx skills add devrishan/site-quality-agent-skills --skill ui-quality-audit
 
@@ -36,7 +36,7 @@ This is an instruction skill, not a browser or cloud connector. It does not add 
         ├── audit-matrix.md
         └── report-template.md
 
-Each future skill will live in its own directory with its own SKILL.md and focused reference files. A technical SEO skill is planned as a separate module; it is not included yet.
+Each future skill will live in its own directory with its own SKILL.md and focused reference files. The existing [antigravity-seo project](https://github.com/devrishan/antigravity-seo) is a separate Antigravity plugin with subagents and Python tooling; it is not copied here. A portable SEO module can be added after its tool and credential requirements are reviewed. The official format is documented at https://agentskills.io/specification.
 
 ## Inspiration and attribution
 
@@ -49,3 +49,5 @@ Propose a focused skill or improvement with a reproducible use case. Keep skill 
 ## License
 
 MIT. See LICENSE.
+
+
