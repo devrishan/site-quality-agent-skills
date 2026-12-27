@@ -81,7 +81,7 @@ Each skill is independently installable. Add future skills as separate directori
 
 ## Validate changes
 
-Run `node scripts/validate-skills.mjs` before submitting a change. It checks each skill's `SKILL.md` frontmatter, confirms the skill name matches its folder, and verifies that local Markdown links resolve inside that skill. It uses only Node.js built-ins; external links and full YAML conformance are not checked. GitHub Actions runs the same check on pushes and pull requests.
+Run `node scripts/validate-skills.mjs` before submitting a change. It checks each skill's `SKILL.md` frontmatter, confirms the skill name matches its folder, and verifies that local Markdown links resolve inside that skill. It uses only Node.js built-ins; external links and full YAML conformance are not checked. GitHub Actions runs this check and smoke-tests the CLI install layout for Codex, Claude Code, Antigravity, Cursor, and Gemini CLI on pushes and pull requests.
 
 ## Related SEO project
 

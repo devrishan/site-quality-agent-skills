@@ -23,3 +23,20 @@ jobs:
 
       - name: Validate skills
         run: node scripts/validate-skills.mjs
+
+      - name: Smoke-test common agent installs
+        env:
+          DO_NOT_TRACK: "1"
+        run: |
+          temp_dir="$(mktemp -d)"
+          trap 'rm -rf "$temp_dir"' EXIT
+          cd "$temp_dir"
+          npx --yes skills@1.12.2 add "$GITHUB_WORKSPACE" --skill '*' \
+            --agent codex --agent claude-code --agent antigravity \
+            --agent cursor --agent gemini-cli --copy --no-gitignore --yes
+
+          skills='ui-quality-audit accessibility-audit web-performance-audit technical-seo-audit security-audit'
+          for skill in $skills; do
+            test -s ".agents/skills/$skill/SKILL.md"
+            test -s ".claude/skills/$skill/SKILL.md"
+          done
