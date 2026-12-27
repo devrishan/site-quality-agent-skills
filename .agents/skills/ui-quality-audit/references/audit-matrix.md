@@ -21,6 +21,9 @@ Check the relevant states that exist on the page:
 - Cards and links: hover, focus, active, long titles, missing descriptions/images.
 - Scroll UI: sticky header, table of contents, back-to-top, chat launcher, footer boundary.
 - Theme and motion: initial load, theme change, reduced-motion preference.
+- Content and data volume: empty, one-item, dense, and long or unbroken text where those states can occur; check wrapping, truncation, and control visibility.
+- Flow and browser behavior where relevant: semantic navigation links, URL state, Back/Forward, paste, unsaved changes, and confirmation or undo for destructive actions.
+- Feedback continuity: action label through loading, success, and error; recovery copy tells the user a concrete next step.
 
 ## Evidence notes
 

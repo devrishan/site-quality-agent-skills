@@ -25,14 +25,18 @@ State the following in plain language before changing visual direction:
 
 The brief should explain design decisions. “Modern,” “premium,” “playful,” and “clean” are not enough on their own; describe what those words mean for this product and task.
 
+Before a structural change, name the user's primary task and verify that the selected page pattern serves it; a familiar phrase such as “profile” or “dashboard” can describe different jobs. Keep controls that belong to one task together. If the product spans multiple views, check that entities, relationships, counts, and shared states remain consistent across them. For a substantial redesign, compare at least two genuinely different structures; for a small fix, write down the reason to keep the existing structure. Do not assume that more whitespace or lower information density is always better: use evidence about the product, task, and audience, and label cultural or audience assumptions clearly.
+
 ## 3. Separate strategic difference from surface decoration
 
 A different palette or font can help, but it rarely makes an experience meaningfully distinct by itself. First look at the product story, task flow, content, information architecture, hierarchy, and composition. Then use typography, color, imagery, detail, and motion to reinforce that direction.
 
 - Keep familiar patterns when they reduce learning effort or fit user expectations. Do not ban cards, gradients, pills, or other common patterns without evidence that they hurt this interface.
 - Avoid defaulting to generic hero copy, stock-looking dashboards, decorative grids, random blobs, robot imagery, and repeated card layouts when they say nothing specific about the product.
+- Treat newer style habits as review prompts, not automatic bans: repeated all-caps eyebrow labels, one highlighted word in every headline, arrow-suffixed actions, identical large corner radii and padding everywhere, or numbering unrelated content as `01 / 02 / 03`. Check whether each choice supports this product before keeping or removing it.
 - Do not manufacture “authenticity” with asymmetry, hand-drawn marks, inconsistent spacing, or visual noise. An unusual choice needs a user or product reason.
 - Preserve the site’s established identity unless the task includes evidence and authorization for a broader change. Make a coherent direction rather than combining unrelated trends.
+- Spend visual emphasis deliberately: choose a clear focal point, keep supporting UI quieter, and remove decorative chrome that competes with the task. Check nested corner radii, aligned numeric values, and readable text measure where those details apply to the interface.
 
 For any proposed signature detail, answer: **What real product idea does this express, and what user task does it help?** If there is no clear answer, remove it.
 
@@ -59,6 +63,15 @@ When considering more than one direction, explain the trade-off in user terms. C
 
 Do not optimize novelty at the cost of readability, recognition, or usability. If the existing design already communicates clearly and supports the task, say so and stop polishing.
 
+## 7. Check everyday state and flow resilience
+
+When these states or flows exist, review more than the ideal example:
+
+- Check empty, one-item, dense, and long or unbroken content. Confirm text can wrap or truncate without pushing sibling controls out of view.
+- Keep user-facing labels consistent from an action through its loading, success, and error feedback. Errors and empty states should tell the user what useful step they can take next.
+- Preserve browser-native navigation and input behavior: use links for navigation, avoid blocking paste, and check URL/back-forward behavior when filters, tabs, pages, or expanded state should be shareable or restorable.
+- For unsaved or destructive actions, check the product's established warning, confirmation, or undo behavior. Mark checks that do not apply to the page as not applicable rather than inventing UI.
+
 ## Research basis
 
 - Nielsen Norman Group, [The Core Skill of Design in the AI Era: Critique](https://www.nngroup.com/articles/ai-era-critique/): design judgment should evaluate generated work against real user needs and iterate on the result.
@@ -66,3 +79,11 @@ Do not optimize novelty at the cost of readability, recognition, or usability. I
 - Nielsen Norman Group, [AI Features Must Solve Real User Problems](https://www.nngroup.com/articles/ai-user-value/): use AI and visual novelty to serve a real user need.
 - Morphic, [Why AI-generated websites look the same](https://www.getmorphic.com/resources/ai-creative-intelligence/why-ai-generated-websites-look-the-same): a small company-published comparison of 17 designs argues that surface variation can hide similar underlying structures. Treat it as a useful prompt for critique, not a generalizable user study.
 - Damir Sokolovsky, [Unslop](https://github.com/heydamir/unslop): inspect the rendered interface, preserve product identity, and make concrete evidence-led improvements. This guide is an independent synthesis; see the repository README for attribution and license.
+- Nielsen Norman Group, [Good from Afar, But Far from Good: AI Prototyping in Real Design Contexts](https://www.nngroup.com/articles/ai-prototyping/): ambiguous product terms and weak grouping can push AI-generated screens toward the wrong pattern or separate related controls.
+- Donghoon Shin et al., [Interrogating Design Homogenization in Web Vibe Coding](https://arxiv.org/abs/2603.13036): a preprint reviewing 63 sources and six web-creation tools, with case studies on productive friction and cultural/contextual assumptions. Treat it as research-in-progress, not universal proof.
+- Yegor Gilyov, [Intent Prototyping, Part 1](https://www.smashingmagazine.com/2025/09/intent-prototyping-pure-vibe-coding-enterprise-ux/) and [Part 2](https://www.smashingmagazine.com/2025/10/intent-prototyping-practical-guide-building-clarity/): conceptual models and user flows can expose structural defects hidden by polished screens.
+- Luke Murphy, [How To Make Your Design System Documentation AI-Ready](https://www.smashingmagazine.com/2026/12/how-make-design-system-documentation-ai-ready/): practitioner evidence on explicit rule strength, invalid component combinations, keyboard contracts, and docs/code drift. The article is supported by zeroheight; consider that context when weighing its findings.
+- Zhilin Liu et al., [Coding with Eyes](https://arxiv.org/abs/2604.19750): a preprint whose GUI benchmark found visual feedback improved task and visual scores; it supports rendered verification but does not prove the same effect size for web UI audits.
+- Anthropic, [Improving frontend design through Skills](https://claude.com/resources/articles/improving-frontend-design-through-skills) and its [`frontend-design` skill](https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md): examples of generated-style convergence and specific visual defaults to treat as review prompts, not prohibitions.
+- Addy Osmani, [Agent Skills](https://addyosmani.com/blog/agent-skills/) and [`frontend-ui-engineering`](https://github.com/addyosmani/agent-skills/blob/main/skills/frontend-ui-engineering/SKILL.md): workflow checkpoints, runtime verification, and specific design-system drift examples.
+- Vercel Labs, [Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines/blob/main/AGENTS.md): practical checks for responsive layouts, empty/dense/long content, native navigation, forms, motion, and design craft. Apply rules according to the product and relevant specialist scope.
