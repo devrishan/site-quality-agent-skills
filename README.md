@@ -14,8 +14,9 @@ Each skill follows the open Agent Skills format and can be installed separately 
 | [Accessibility Audit](.agents/skills/accessibility-audit/SKILL.md) | WCAG 2.2 checks, keyboard and assistive-technology behavior, and evidence-based accessibility findings. |
 | [Web Performance Audit](.agents/skills/web-performance-audit/SKILL.md) | Core Web Vitals, field-versus-lab evidence, and measured page performance. |
 | [Technical SEO Audit](.agents/skills/technical-seo-audit/SKILL.md) | Crawlability, indexability, canonicals, metadata, sitemaps, structured data, and rendering. |
+| [Security Audit](.agents/skills/security-audit/SKILL.md) | Application and API risks, access control, sensitive data, dependencies, cloud configuration, and AI tool boundaries. |
 
-All four skills inspect first, show evidence, and make scoped fixes only when requested.
+All five skills inspect first, show evidence, and make scoped fixes only when requested.
 
 ## Install
 
@@ -25,6 +26,7 @@ Install one skill into the current project with the skills CLI:
     npx skills add devrishan/site-quality-agent-skills --skill accessibility-audit
     npx skills add devrishan/site-quality-agent-skills --skill web-performance-audit
     npx skills add devrishan/site-quality-agent-skills --skill technical-seo-audit
+    npx skills add devrishan/site-quality-agent-skills --skill security-audit
 
 The CLI supports many coding agents and can target available clients. Its supported tools and options change over time; check the current [skills CLI documentation](https://github.com/vercel-labs/skills). The open [Agent Skills specification](https://agentskills.io/specification) defines the shared skill folder and SKILL.md format, while each client controls where and how it discovers skills.
 
@@ -48,6 +50,10 @@ For manual installation, copy a complete skill folder into the destination agent
 
     Audit these page templates for performance. Separate real-user field data from repeatable lab measurements, name the source and date, and investigate the largest measured bottlenecks before recommending changes. Do not treat a single lab score as field performance or a ranking guarantee.
 
+### Security review
+
+    Review this repository and its API boundaries for security defects. Trace authentication, server-side authorization, tenant and object ownership, input handling, secrets, dependencies, deployment configuration, and any AI tool permissions. Report only evidence-backed findings with impact and confidence. Do not probe production, access secrets, or change code unless I explicitly ask.
+
 ## What these skills need
 
 These are instruction bundles, not browser, search, analytics, or cloud connectors. They do not add credentials, API access, telemetry, or automation. An agent can only inspect a live site or interact with a product when its environment already provides the needed tools or the user supplies the relevant material. Reports must name those limits.
@@ -62,6 +68,9 @@ These are instruction bundles, not browser, search, analytics, or cloud connecto
     │   ├── SKILL.md
     │   └── references/
     ├── web-performance-audit/
+    │   ├── SKILL.md
+    │   └── references/
+    ├── security-audit/
     │   ├── SKILL.md
     │   └── references/
     └── technical-seo-audit/
