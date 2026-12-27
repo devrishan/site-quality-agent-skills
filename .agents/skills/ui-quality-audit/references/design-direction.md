@@ -1,0 +1,68 @@
+# Product-specific design direction
+
+Use this guide when a review asks for a design to feel more human, original, polished, or less like a generated template. “Human-crafted” is an outcome of understanding the product and making purposeful decisions. It is not a filter, a visual trend, or a request to sprinkle in imperfections.
+
+## 1. Build a short evidence ledger
+
+Before proposing a redesign, record:
+
+- **Product facts:** what the product does, its real capabilities, content, existing visual system, and the task the page supports. Confirm these in the repository or the live interface.
+- **User evidence:** research, feedback, support issues, analytics, or observations that are actually available. Name the source and date when relevant.
+- **Assumptions and gaps:** audience needs or preferences that have not been verified. Do not turn a plausible guess into a persona, user quote, requirement, or validation claim.
+
+Prefer first-hand product evidence. If no user research is available, walk through the most important task and label conclusions as hypotheses. Synthetic personas and model-generated opinions can help generate questions, but they are not evidence that real users agree.
+
+## 2. Write a compact design brief
+
+State the following in plain language before changing visual direction:
+
+1. The primary audience and the job they are trying to complete, based on evidence or clearly marked assumptions.
+2. The page’s main promise and the next useful action.
+3. The information hierarchy: what must be understood first, what supports it, and what can wait.
+4. The product’s real voice, content, and current brand cues worth keeping.
+5. One or two product-relevant ways the layout, imagery, or interaction can express the product’s character.
+6. Constraints such as accessibility, responsive behavior, light and dark themes, performance, and the existing component system.
+
+The brief should explain design decisions. “Modern,” “premium,” “playful,” and “clean” are not enough on their own; describe what those words mean for this product and task.
+
+## 3. Separate strategic difference from surface decoration
+
+A different palette or font can help, but it rarely makes an experience meaningfully distinct by itself. First look at the product story, task flow, content, information architecture, hierarchy, and composition. Then use typography, color, imagery, detail, and motion to reinforce that direction.
+
+- Keep familiar patterns when they reduce learning effort or fit user expectations. Do not ban cards, gradients, pills, or other common patterns without evidence that they hurt this interface.
+- Avoid defaulting to generic hero copy, stock-looking dashboards, decorative grids, random blobs, robot imagery, and repeated card layouts when they say nothing specific about the product.
+- Do not manufacture “authenticity” with asymmetry, hand-drawn marks, inconsistent spacing, or visual noise. An unusual choice needs a user or product reason.
+- Preserve the site’s established identity unless the task includes evidence and authorization for a broader change. Make a coherent direction rather than combining unrelated trends.
+
+For any proposed signature detail, answer: **What real product idea does this express, and what user task does it help?** If there is no clear answer, remove it.
+
+## 4. Use content and visuals honestly
+
+- Edit generated copy until it is accurate, specific, and natural for the product. Remove filler and repeated claims. Keep technical and business claims verifiable.
+- Never invent testimonials, customer logos, metrics, awards, product capabilities, or research findings to make a page persuasive.
+- Prefer supplied or existing assets that show the real product, work, or subject. If a custom illustration or diagram is appropriate, make it explain a real concept or interaction. Do not imply that a decorative image is a screenshot or a real result.
+- Check crop, focal point, responsive behavior, loading, and meaningful alternative text. Decorative imagery should not create a false promise or compete with the task.
+
+## 5. Keep interaction and motion purposeful
+
+Use motion to clarify a state change, connection, or next action. Keep it short and interruptible, avoid delaying access to content, and honor reduced-motion settings. Do not add animation just to make the page feel “alive.” Check focus, hover, touch, and keyboard behavior alongside the visual result.
+
+## 6. Compare directions against the task
+
+When considering more than one direction, explain the trade-off in user terms. Check each against:
+
+- Task clarity and content hierarchy.
+- Product relevance and trustworthiness.
+- Accessibility in both themes and at the required viewport sizes.
+- Consistency with the existing system and the cost of maintaining it.
+- Whether the visual distinction changes how the product is understood, rather than just changing its decoration.
+
+Do not optimize novelty at the cost of readability, recognition, or usability. If the existing design already communicates clearly and supports the task, say so and stop polishing.
+
+## Research basis
+
+- Nielsen Norman Group, [The Core Skill of Design in the AI Era: Critique](https://www.nngroup.com/articles/ai-era-critique/): design judgment should evaluate generated work against real user needs and iterate on the result.
+- Nielsen Norman Group, [The Custodial Era of UX: Cleaning Up After AI](https://www.nngroup.com/articles/ai-ux-debt/): attractive output can still create confusing experiences; evaluate workflows, mental models, content, accessibility, and trust.
+- Nielsen Norman Group, [AI Features Must Solve Real User Problems](https://www.nngroup.com/articles/ai-user-value/): use AI and visual novelty to serve a real user need.
+- Morphic, [Why AI-generated websites look the same](https://www.getmorphic.com/resources/ai-creative-intelligence/why-ai-generated-websites-look-the-same): a small company-published comparison of 17 designs argues that surface variation can hide similar underlying structures. Treat it as a useful prompt for critique, not a generalizable user study.
+- Damir Sokolovsky, [Unslop](https://github.com/heydamir/unslop): inspect the rendered interface, preserve product identity, and make concrete evidence-led improvements. This guide is an independent synthesis; see the repository README for attribution and license.

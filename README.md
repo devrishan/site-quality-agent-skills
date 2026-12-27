@@ -36,7 +36,7 @@ For manual installation, copy a complete skill folder into the destination agent
 
 ### UI review
 
-    Audit the public pages in this project at 360, 390, 768, 900, 1280, and 1440 CSS pixels in light and dark themes. Show route and viewport evidence, rank confirmed issues, then fix the shared causes and recheck the affected views. Do not deploy.
+    Audit the public pages in this project at 360, 390, 768, 900, 1280, and 1440 CSS pixels in light and dark themes. Use the actual product and audience context to guide the visual review. Separate evidence from assumptions, identify product-specific hierarchy and composition, and avoid generic AI defaults or fake imperfections. Show route and viewport evidence, rank confirmed issues, then fix shared causes and recheck affected views. Do not invent proof or deploy.
 
 ### Technical SEO review
 
