@@ -22,6 +22,7 @@ State the following in plain language before changing visual direction:
 4. The product’s real voice, content, and current brand cues worth keeping.
 5. One or two product-relevant ways the layout, imagery, or interaction can express the product’s character.
 6. Constraints such as accessibility, responsive behavior, light and dark themes, performance, and the existing component system.
+7. Any concrete reference supplied by the user or declared by the product, plus explicit avoid-rules from the brief. Do not invent a reference to fill a gap; state when the direction must be grounded in product evidence instead.
 
 The brief should explain design decisions. “Modern,” “premium,” “playful,” and “clean” are not enough on their own; describe what those words mean for this product and task. Name the visitor's primary purpose on this surface: **Persuade** (decide whether to act and take the action), **Operate** (complete a task), **Read** (understand and navigate information), or **Experience** (explore the work or subject). Choose per surface, not for the whole product. If a surface has more than one purpose, name the dominant task and the secondary one. These labels are a way to ask better audit questions, not a visual theme or a required product vocabulary.
 
@@ -39,6 +40,21 @@ Do not let an inferred persona, a fashionable anti-pattern list, or a general de
 Use requirement labels consistently when a checklist needs them: `MUST` / `MUST NOT` for binding constraints, `SHOULD` / `SHOULD NOT` for evidence-guided defaults, and `MAY` for optional checks. Keep labels from an external standard intact when quoting or summarizing it. A heuristic does not become a blocker just because it is written in capital letters.
 
 Before a structural change, name the user's primary task and verify that the selected page pattern serves it; a familiar phrase such as “profile” or “dashboard” can describe different jobs. Keep controls that belong to one task together. If the product spans multiple views, check that entities, relationships, counts, and shared states remain consistent across them. For a substantial redesign, compare at least two genuinely different structures; for a small fix, write down the reason to keep the existing structure. Do not assume that more whitespace or lower information density is always better: use evidence about the product, task, and audience, and label cultural or audience assumptions clearly.
+
+### Check pattern fit, mental models, and choice load
+
+- Check whether the page pattern matches the actual job, whether related controls are grouped around that job, and whether labels and feedback match the user's mental model.
+- Review how many choices compete for attention at once, whether options can be grouped by a user-recognizable distinction, and whether progressive disclosure would reduce load without hiding an important path. Four visible options can be a useful inspection prompt; it is not a universal maximum or an automatic defect.
+- Check conceptual consistency across views: the same entity, status, count, and action should not silently change meaning between routes or states.
+
+### Anchor direction and challenge generic substitutions
+
+Use a specific reference only when one is supplied or grounded in the product. Record the parts that matter (for example, hierarchy, composition, interaction, or image treatment) and the brief's explicit avoid-rules. Respect the decision-authority order above when a reference conflicts with the user's stated goal or binding constraints.
+
+Run a two-pass specificity challenge on a proposed direction:
+
+1. Remove the product name and brand-specific copy mentally. Identify which hierarchy, interaction, content, imagery, or composition still expresses a real task or verified product fact. If nearly all choices could be transferred unchanged to an unrelated product, look for unsupported defaults and revise only where evidence supports a change.
+2. Restore the product context and challenge each proposed signature choice: name the evidence or task it serves, then check whether the choice respects the reference and avoid-rules. Familiar patterns can still be correct when they reduce learning effort or fit the domain; a generic-swap result is a critique prompt, never proof of a defect by itself.
 
 ## 3. Separate strategic difference from surface decoration
 
@@ -81,6 +97,9 @@ Do not optimize novelty at the cost of readability, recognition, or usability. I
 When these states or flows exist, review more than the ideal example:
 
 - Check empty, one-item, dense, and long or unbroken content. Confirm text can wrap or truncate without pushing sibling controls out of view.
+- Where the product has these states, distinguish no data yet, filters with no matches, loading, request failure, and permission denied; make each state truthful and give it an appropriate next step. Do not style an error or pending request as an ordinary empty result.
+- Test longer copy (around 30% expansion as a stress case), RTL where the product supports it, and overlays near viewport or scroll-container edges. Treat the expansion amount as a test input, not a standards threshold.
+- For touch or drag interactions, test cancellation/interruption and recovery when those interactions are available. Check that the action label, completion toast, and resulting state describe the same outcome; a toast must not claim success while work is pending or failed.
 - Keep user-facing labels consistent from an action through its loading, success, and error feedback. Errors and empty states should tell the user what useful step they can take next.
 - Preserve browser-native navigation and input behavior: use links for navigation, avoid blocking paste, and check URL/back-forward behavior when filters, tabs, pages, or expanded state should be shareable or restorable.
 - For unsaved or destructive actions, check the product's established warning, confirmation, or undo behavior. Mark checks that do not apply to the page as not applicable rather than inventing UI.

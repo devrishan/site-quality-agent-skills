@@ -21,14 +21,17 @@ Check the relevant states that exist on the page:
 - Cards and links: hover, focus, active, long titles, missing descriptions/images.
 - Scroll UI: sticky header, table of contents, back-to-top, chat launcher, footer boundary.
 - Theme and motion: initial load, theme change, reduced-motion preference.
-- Content and data volume: empty, one-item, dense, and long or unbroken text where those states can occur; check wrapping, truncation, and control visibility.
+- Content and data volume: no data yet, filtered results with no matches, one-item, dense, and long or unbroken text where those states can occur; check wrapping, truncation, and control visibility. Inspect loading, request failure, and permission-denied states separately when the product has them.
+- Copy and direction stress: try materially longer labels or descriptions (about 30% expansion is a useful stress input, not a conformance threshold), and RTL when the product supports it.
+- Interaction interruption: cancel or interrupt touch/drag gestures and verify the interface returns to a usable state; inspect overlays near viewport and scroll-container edges.
 - Flow and browser behavior where relevant: semantic navigation links, URL state, Back/Forward, paste, unsaved changes, and confirmation or undo for destructive actions.
-- Feedback continuity: action label through loading, success, and error; recovery copy tells the user a concrete next step.
+- Feedback continuity: action label through loading, success, and error; the toast or other confirmation names the actual outcome and recovery copy gives a concrete next step.
 
 ## Evidence notes
 
 - Record the exact route, dimensions, theme, and interaction state.
 - When a browser tool exposes DOM measurements, use them to distinguish layout overflow from an intentional horizontal carousel.
+- When computed DOM/style values are available, compare them with a named token, component contract, or allowed-variant rule from the repository. Record both sides of the comparison; do not call an unreferenced style difference design-system drift.
 - An intentional carousel should remain visually contained and offer clear swipe/keyboard affordances.
 - A missing image request may be an optional external resource; confirm whether it is meant to be part of the page before calling it a defect.
 - Check the page at its actual breakpoint boundaries when the layout changes between the suggested sizes.

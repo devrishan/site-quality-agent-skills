@@ -32,6 +32,8 @@ Identify the requested route set and whether the user wants an audit, fixes, or 
 
 Trace the shared shell, navigation, page templates, cards, forms, dialogs, images, and responsive styles that affect the requested pages. Check the existing color tokens, typography, spacing, breakpoints, and motion settings. Do not replace the visual identity with a generic redesign.
 
+When the repository declares token values, component contracts, or allowed variants, compare them with the rendered DOM and computed styles when browser tooling makes that evidence available. Record the declared rule and observed value together. Treat a mismatch as drift only when an actual source of truth defines the expected value; do not infer a violation from a visual preference.
+
 ### 3. Observe the rendered UI
 
 Use a browser or screenshot tool when available. Check the representative viewport and theme matrix in the [audit matrix](references/audit-matrix.md). For each view:
@@ -48,7 +50,7 @@ Do not claim a full route/device/theme audit from a single screenshot. A visual,
 
 ### 4. Establish a product-specific design direction
 
-Before recommending a structural or aesthetic change, summarize what the interface needs to communicate and what evidence supports that conclusion. Separate observed product facts and user evidence from assumptions. Identify the visitor's primary purpose on this specific surface—persuade, operate, read, or experience—and use that only as a task lens, never as a preset visual style. Use the [design direction guide](references/design-direction.md) to check content, hierarchy, composition, visual assets, motion, and whether the proposed choices are specific to this product. For a structural change, check that the pattern fits the primary task and that related controls and cross-view data stay coherent. For a substantial redesign, compare two meaningfully different structures; for a small, bounded fix, explain why a second direction would not help. Check information density against the actual audience and task, and label unsupported audience preferences as assumptions. If direct user research is unavailable, use a task walkthrough; do not present assumptions as user validation.
+Before recommending a structural or aesthetic change, summarize what the interface needs to communicate and what evidence supports that conclusion. Separate observed product facts and user evidence from assumptions. Identify the visitor's primary purpose on this specific surface—persuade, operate, read, or experience—and use that only as a task lens, never as a preset visual style. Use the [design direction guide](references/design-direction.md) to check content, hierarchy, composition, visual assets, motion, and whether the proposed choices are specific to this product. For a structural change, check that the pattern fits the primary task, gives related controls a coherent place, and keeps cross-view data consistent. For a substantial redesign, compare two meaningfully different structures; for a small, bounded fix, explain why a second direction would not help. Review choice density and information load against the task; option counts are a prompt for inspection, not a universal pass/fail rule. If the brief or product supplies a concrete reference or explicit avoid-rules, record how the direction follows them. If direct user research is unavailable, use a task walkthrough; do not present assumptions as user validation.
 
 ### 5. Report before changing code
 
@@ -70,7 +72,7 @@ Use this priority scale consistently:
 
 ### 6. Fix with the smallest coherent change
 
-When fixes are requested, work from highest severity down. Prefer shared components and responsive rules; avoid arbitrary fixed widths and one-off offsets unless they match the established design system. Preserve content, routing, and unrelated behavior. Keep touch targets and keyboard access usable. If documentation, design specs, and rendered code disagree, record the evidence and follow an explicitly declared source of truth; otherwise pause only the conflicting change until the user resolves it.
+When fixes are requested, work from highest severity down. Prefer shared components and responsive rules; avoid arbitrary fixed widths and one-off offsets unless they match the established design system. Preserve content, routing, and unrelated behavior. Keep touch targets and keyboard access usable. If a fix establishes or changes a lasting design-system decision, update its existing source-of-truth documentation in the same change and explain the rationale. Do not create a competing design spec or rewrite documentation for a local fix that follows existing rules. If documentation, design specs, and rendered code disagree, record the evidence and follow an explicitly declared source of truth; otherwise pause only the conflicting change until the user resolves it.
 
 ### 7. Verify and close out
 
@@ -83,6 +85,7 @@ Use this short challenge before closing a UI task:
 | “The build passed, so the layout is fine.” | Inspect the rendered result at the affected viewport and theme, or mark it unverified at runtime. |
 | “It is a small CSS change, so nearby sizes do not matter.” | Recheck the changed breakpoint and the nearest layout transition. |
 | “The first plausible template fits.” | Check the actual task and product context; for substantial redesigns, compare a second structure. |
+| “The design feels distinctive because the brand name is present.” | Run the two-pass specificity check in the design direction guide and identify which choices express this product's real task or evidence. |
 | “The browser is unavailable, but the UI looks correct in code.” | Report only the code-level inference and the exact runtime check still needed. |
 
 End with:
