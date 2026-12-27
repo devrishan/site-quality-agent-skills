@@ -32,7 +32,7 @@ Identify the requested route set and whether the user wants an audit, fixes, or 
 
 Trace the shared shell, navigation, page templates, cards, forms, dialogs, images, and responsive styles that affect the requested pages. Check the existing color tokens, typography, spacing, breakpoints, and motion settings. Do not replace the visual identity with a generic redesign.
 
-Use the repository's declared design source of truth when one exists. When it declares token values, component contracts, or allowed and forbidden variants, compare them with the rendered DOM and computed styles when browser tooling exposes that evidence. Record the declared expectation and observed value together, including shared-component inconsistencies across routes or states. Treat a mismatch as drift only when a declared source of truth defines the expected value rather than inferring drift from a visual preference.
+Use the repository's declared design source of truth when one exists. When it declares token values, component contracts, or allowed and forbidden variants, compare them with the rendered DOM and computed styles when browser tooling exposes that evidence. Record the declared expectation and observed value together, including shared-component inconsistencies across routes or states, and check for raw literals, contract overrides, primitive-token leakage, near-duplicate values, and broken aliases using the [visual and token craft guide](references/visual-and-token-craft.md). Treat a mismatch as drift only when a declared source of truth defines the expected value rather than inferring drift from a visual preference.
 
 ### 3. Observe the rendered UI
 
@@ -42,9 +42,10 @@ Use a browser or screenshot tool when available. Check the representative viewpo
 - Check for horizontal overflow, content collisions, clipped text, awkward wrapping, inconsistent card heights, and floating controls covering content.
 - Verify navigation and controls remain visible, reachable, and usable with keyboard and touch.
 - Check images for missing assets, incorrect crop, inappropriate aspect ratio, and absent meaningful alternative text.
-- Compare light and dark themes for contrast, borders, surfaces, focus rings, charts, and embedded media.
+- Compare light and dark themes independently for contrast against the nearest painted background or scrim, surface elevation, 1px borders, focus rings, charts, and embedded media.
 - Respect reduced-motion preferences and avoid adding motion that obscures content or delays interaction.
 - Pair holistic visual review with computed DOM and style checks when browser tooling is available to verify token drift, forbidden variants, and shared-component inconsistencies without replacing visual judgment.
+- Walk the diagnostic sequence in the [visual and token craft guide](references/visual-and-token-craft.md) for type hierarchy, zoom scaling (`200%`), typography/script needs (RTL/CJK), container geometry, and real-state vs. decorative chrome; confirm suspected overlaps or clipping on the rendered view before reporting them.
 - Exercise relevant resilience states in the [audit matrix](references/audit-matrix.md). Use the [design direction guide](references/design-direction.md) to distinguish observable defects from exploratory stress probes.
 - Capture route, viewport, theme, and a screenshot or precise visible location for each finding when tools allow.
 
@@ -54,7 +55,7 @@ Do not claim a full route/device/theme audit from a single screenshot. A visual,
 
 For each audited surface, identify the visitor's primary purpose—persuade, operate, read, or experience—as a task lens (never a preset visual style), assess whether its interaction patterns fit the domain and task, and check whether controls, labels, and navigation support a coherent mental model. Review how many peer choices compete for attention and whether their grouping or progressive disclosure fits the task; no universal numeric ceiling applies.
 
-Before recommending a structural or aesthetic change, summarize what the interface needs to communicate, separate observed product facts and user evidence from assumptions, and follow the [design direction guide](references/design-direction.md). Preserve the guide's decision-authority order so binding constraints and the explicit brief outrank generic heuristics. Identify any concrete visual or product reference and explicit avoid-rules supplied by the brief or project, then run the two-pass generic-swap review; require evidence before calling a pattern generic. For a substantial redesign, compare two meaningfully different structures; for a small, bounded fix, explain why a second direction would not help. If direct user research is unavailable, use a task walkthrough; do not present assumptions as user validation.
+Before recommending a structural or aesthetic change, summarize what the interface needs to communicate, separate observed product facts and user evidence from assumptions, and follow the [design direction guide](references/design-direction.md). Preserve the guide's decision-authority order so binding constraints and the explicit brief outrank generic heuristics. Identify any concrete visual or product reference and explicit avoid-rules supplied by the brief or project, then run the two-pass generic-swap review; require evidence before calling a pattern generic. Verify that clean visual layout does not mask incomplete functional states or missing error recovery ("design theater"), and confirm any decluttering proposal passes the real-state test. For a substantial redesign, compare two meaningfully different structures; for a small, bounded fix, explain why a second direction would not help. If direct user research is unavailable, use a task walkthrough; do not present assumptions as user validation.
 
 ### 5. Report before changing code
 
@@ -76,7 +77,7 @@ Use this priority scale consistently:
 
 ### 6. Fix with the smallest coherent change
 
-When fixes are requested, work from highest severity down. Prefer shared components and responsive rules; avoid arbitrary fixed widths and one-off offsets unless they match the established design system. Preserve unrelated structure, content, routing, and behavior. Keep touch targets and keyboard access usable. If a fix establishes an enduring design decision, update the appropriate existing design documentation in the same change with its rationale; do not create a competing source of truth or rewrite docs for a local fix that follows existing rules. When documentation, specs, and rendered code disagree and no explicitly declared source of truth governs the change, pause only the conflicting repair until the user resolves it.
+When fixes are requested, work from highest severity down. Prefer shared components, semantic tokens, and structural repairs from the [visual and token craft guide](references/visual-and-token-craft.md); avoid arbitrary fixed widths and one-off offsets unless they match the established design system. Preserve unrelated structure, content, routing, live status indicators, accessibility labels, and behavior. Keep touch targets and keyboard access usable, and confirm layout or padding changes do not trigger wrapping or contrast regressions at adjacent breakpoints. If a fix establishes an enduring design decision, update the appropriate existing design documentation in the same change with its rationale; do not create a competing source of truth or rewrite docs for a local fix that follows existing rules. When documentation, specs, and rendered code disagree and no explicitly declared source of truth governs the change, pause only the conflicting repair until the user resolves it.
 
 ### 7. Verify and close out
 

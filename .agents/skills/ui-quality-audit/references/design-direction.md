@@ -66,7 +66,7 @@ A different palette or font can help, but it rarely makes an experience meaningf
 - Treat newer style habits as review prompts, not automatic bans: repeated all-caps eyebrow labels, one highlighted word in every headline, arrow-suffixed actions, identical large corner radii and padding everywhere, or numbering unrelated content as `01 / 02 / 03`. Check whether each choice supports this product before keeping or removing it.
 - Do not manufacture “authenticity” with asymmetry, hand-drawn marks, inconsistent spacing, or visual noise. An unusual choice needs a user or product reason.
 - Preserve the site’s established identity unless the task includes evidence and authorization for a broader change. Make a coherent direction rather than combining unrelated trends.
-- Spend visual emphasis deliberately: choose a clear focal point, keep supporting UI quieter, and remove decorative chrome that competes with the task. Check nested corner radii, aligned numeric values, and readable text measure where those details apply to the interface.
+- Spend visual emphasis deliberately: choose a clear focal point, keep supporting UI quieter, and use the squint check and diagnostic rules in the [visual and token craft guide](visual-and-token-craft.md) to remove competing chrome while applying the real-state test so genuine live status indicators, active tab signifiers, validation hints, and accessibility labels are never stripped as decoration. Apply the craft guide's typography dependencies, painted-surface color checks, nested corner radii, `tabular-nums` alignment, and readable measure where those details apply to the interface.
 
 For any proposed signature detail, answer: **What real product idea does this express, and what user task does it help?** If there is no clear answer, remove it.
 
@@ -79,7 +79,7 @@ For any proposed signature detail, answer: **What real product idea does this ex
 
 ## 5. Keep interaction and motion purposeful
 
-Use motion to clarify a state change, connection, or next action. Keep it short and interruptible, avoid delaying access to content, and honor reduced-motion settings. Do not add animation just to make the page feel “alive.” Check focus, hover, touch, and keyboard behavior alongside the visual result.
+Use motion to clarify a state change, connection, or next action. Keep it short and interruptible, avoid delaying access to content, keep frequent utility interactions (such as command palettes and context menus) immediate, and honor reduced-motion settings. Do not add animation just to make the page feel “alive.” Check focus, hover, touch, and keyboard behavior alongside the visual result.
 
 ## 6. Compare directions against the task
 
@@ -127,3 +127,6 @@ Apply the surface-purpose lens to the evidence: for **Persuade**, inspect the of
 - Anthropic, [Improving frontend design through Skills](https://claude.com/resources/articles/improving-frontend-design-through-skills) and its [`frontend-design` skill](https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md): examples of generated-style convergence and specific visual defaults to treat as review prompts, not prohibitions.
 - Addy Osmani, [Agent Skills](https://addyosmani.com/blog/agent-skills/) and [`frontend-ui-engineering`](https://github.com/addyosmani/agent-skills/blob/main/skills/frontend-ui-engineering/SKILL.md): workflow checkpoints, runtime verification, and specific design-system drift examples.
 - Vercel Labs, [Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines/blob/main/AGENTS.md): practical checks for responsive layouts, empty/dense/long content, native navigation, forms, motion, and design craft. Apply rules according to the product and relevant specialist scope.
+- Karri Saarinen (Linear), [Output isn’t design](https://linear.app/now/output-isn-t-design) and [How we redesigned the Linear UI](https://linear.app/now/how-we-redesigned-the-linear-ui): practitioner essays framing product-model fit over surface polish and systematic theme parameterization.
+- Eduardo Calvo (SmoothUI), [AI slop UI: why generic AI design happens](https://smoothui.dev/blog/ai-design-slop), and [`@shadcn/lint`](https://github.com/shadcn-ui/lint): practitioner arguments and repository linting benchmarks showing deterministic component-contract checks paired with closed-loop visual review outperform static prose prompts alone.
+- Additional verified empirical papers (typography, display polarity, dark-mode color adaptation, and automated UI feedback/repair), design-system references, and open-source audit patterns—with explicit study-scope, preprint, abstract-only, and draft caveats—are listed in [visual and token craft](visual-and-token-craft.md).

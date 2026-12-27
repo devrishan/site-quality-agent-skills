@@ -8,6 +8,16 @@
 - Interactions checked:
 - Browser/tool limits:
 
+## Coverage
+
+| Area | Evidence inspected | Result or gap |
+| --- | --- | --- |
+| Layout & breakpoints | | |
+| Typography, zoom & scripts | | |
+| Color, contrast & dark mode | | |
+| Functional states & resilience | | |
+| Token & contract drift | | |
+
 ## Findings
 
 ### [S1] Short issue title
@@ -24,6 +34,7 @@
 ## Changes made
 
 - path/to/file: what changed and why (note any existing design documentation updated with rationale).
+- Kept intentionally: live indicators, active signifiers, or familiar patterns verified by the real-state test.
 
 ## Verification
 
