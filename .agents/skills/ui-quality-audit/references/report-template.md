@@ -3,6 +3,7 @@
 ## Scope
 
 - Routes or route groups:
+- Design source of truth (declared / missing / conflicting):
 - Viewports and themes checked:
 - Interactions checked:
 - Browser/tool limits:
@@ -13,6 +14,7 @@
 
 - Route:
 - Viewport/theme/state:
+- Basis: observable defect / design-system drift / exploratory heuristic
 - Evidence:
 - User impact:
 - Likely cause:
@@ -21,7 +23,7 @@
 
 ## Changes made
 
-- path/to/file: what changed and why.
+- path/to/file: what changed and why (note any existing design documentation updated with rationale).
 
 ## Verification
 

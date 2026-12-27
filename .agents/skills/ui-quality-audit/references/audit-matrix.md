@@ -31,7 +31,8 @@ Check the relevant states that exist on the page:
 
 - Record the exact route, dimensions, theme, and interaction state.
 - When a browser tool exposes DOM measurements, use them to distinguish layout overflow from an intentional horizontal carousel.
-- When computed DOM/style values are available, compare them with a named token, component contract, or allowed-variant rule from the repository. Record both sides of the comparison; do not call an unreferenced style difference design-system drift.
+- When computed DOM/style values are available, compare them with a named token, component contract, forbidden-variant rule, or shared component from the repository's declared source of truth. Record both sides of the comparison and report missing or conflicting source-of-truth docs as a finding without inventing token rules.
+- Distinguish observable defects from exploratory heuristics (such as choice-count or ~30% text-expansion probes); do not turn an unconfirmed heuristic into a blocker.
 - An intentional carousel should remain visually contained and offer clear swipe/keyboard affordances.
 - A missing image request may be an optional external resource; confirm whether it is meant to be part of the page before calling it a defect.
 - Check the page at its actual breakpoint boundaries when the layout changes between the suggested sizes.
